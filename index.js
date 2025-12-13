@@ -4,7 +4,7 @@ const cors = require('cors');
 
 const { connectDB, sequelize } = require('./db');
 const authRouter = require('./routes/auth');
-const inventoryRouter = require('./routes/inventory');
+const networkFlowRouter = require('./routes/networkFlow');
 const NetworkMonitor = require('./services/networkMonitor');
 const NetworkFlow = require('./models/networkFlow');
 const { initNetworkCapture, captureNetworkTraffic } = require('./middleware/networkCapture');
@@ -26,7 +26,7 @@ app.use(captureNetworkTraffic);
 
 app.get('/api/ping', (req, res) => res.json({ message: 'pong' }));
 app.use('/api/auth', authRouter);
-app.use('/api/inventory', inventoryRouter);
+app.use('/api/network-flows', networkFlowRouter);
 
 // Optional: Add endpoint to check network monitor status (for debugging)
 app.get('/api/network-monitor/status', (req, res) => {
